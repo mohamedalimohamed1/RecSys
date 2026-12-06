@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+data/collected/*
+!data/collected/.gitkeep
+outputs/
+/data/
+/agentGuide/
+/AGENTS.md
+/.venv/
+.pytest_cache/

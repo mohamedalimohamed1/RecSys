@@ -1,0 +1,7 @@
+﻿{
+  "synthetic_fixture_notice": "Entirely invented records for software tests only; never research evidence.",
+  "works": [
+    {"work_id":"https://openalex.org/W1","openalex_id":"https://openalex.org/W1","title":"Étude α","doi":"doi:one","year":"","abstract":"Résumé synthetic","work_role":"unlinked_literature_candidate","authors_json":"[\"李\"]","topics_json":"[]","source_dataset":"synthetic","retrieved_at":"","discovery_query":"synthetic"},
+    {"work_id":"https://openalex.org/W2","openalex_id":"https://openalex.org/W2","title":"Étude α","doi":"doi:two","year":"2020","abstract":"","work_role":"oag_enriched","authors_json":"[]","topics_json":"[]","source_dataset":"synthetic","retrieved_at":"","discovery_query":"synthetic"}
+  ]
+}

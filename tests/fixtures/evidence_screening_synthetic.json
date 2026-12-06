@@ -1,0 +1,12 @@
+﻿{
+ "notice":"SYNTHETIC TEST TEXT ONLY; NOT SCHOLARLY RECORDS",
+ "direct":{"direction_id":"dir:fault-tolerant-network-on-chip","title":"Fault-tolerant routing in network-on-chip","abstract":"A fault-tolerant routing algorithm protects an on-chip network."},
+ "survey":{"direction_id":"dir:security-of-federated-learning","title":"Recent advances on federated learning for cybersecurity and cybersecurity for federated learning","abstract":"This survey covers poisoning attacks against federated learning."},
+ "offtopic":{"direction_id":"dir:privacy-set-valued-data","title":"Anonymizing data for privacy-preserving federated learning","abstract":"A federated learning study."},
+ "title_only":{"direction_id":"dir:multimodal-remote-classification","title":"Multimodal fusion for remote sensing image classification","abstract":""},
+ "works":[
+ {"openalex_id":"https://openalex.org/W1","title":"Same synthetic title","doi":"doi:one","year":"","abstract":"","source_record_path":"synthetic"},
+ {"openalex_id":"https://openalex.org/W2","title":"Same synthetic title","doi":"doi:two","year":"2020","abstract":"Synthetic abstract","source_record_path":"synthetic"},
+ {"openalex_id":"https://openalex.org/W3","title":"Synthetic unique","doi":"doi:three","year":"2020","abstract":"Synthetic abstract","source_record_path":"synthetic"}
+ ]
+}

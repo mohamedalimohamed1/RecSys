@@ -1,85 +1,84 @@
-# ResearchPath — Research Direction Recommender (Development Starter)
+# ResearchPath — Personalised Research Direction Recommender
 
-**Project:** Personalised Research Direction and Thesis Topic Recommendation Using Semantic Embeddings and Hybrid Filtering.
+**Academic project:** Personalised Research Direction and Thesis Topic Recommendation Using Semantic Embeddings and Hybrid Filtering
 
-## What this starter actually does
-- Loads structured researcher profiles and research-direction records.
-- Computes TF-IDF + cosine-similarity rankings (baseline).
-- Optionally runs sentence-embedding retrieval and a profile-aware hybrid reranker.
-- Computes NDCG@K, Precision@K, and Recall@K **only when the candidate pool has complete judgments**.
-- Includes an optional OpenAlex publication-metadata pilot extractor.
-- Includes tests and **synthetic demonstration data**.
+ResearchPath is a research-oriented recommendation system intended to help graduate students and early-stage researchers explore relevant **research directions** and **potential thesis topics**. The proposed system matches a researcher's documented background and interests with a literature-backed catalogue, then ranks and explains the suggestions.
 
-It does **not** yet recommend verified thesis topics, have an evaluated real dataset, or constitute experimental evidence.
+> **Project status (6 December 2026):** Pilot dataset preparation completed. Recommendation-model experiments and thesis-suitability evaluation have **not** yet been conducted.
 
-## Setup
+## Project overview
 
-```bash
-python -m venv .venv
-# Windows PowerShell:
-.venv\\Scripts\\Activate.ps1
-# Linux / macOS: source .venv/bin/activate
-pip install -r requirements.txt
+**Planned input:** academic background, technical skills, research interests, previous projects or publications, and optional preferences.
+
+**Planned output:** a ranked list of research directions and potential thesis-topic suggestions, with matching explanations, relevant methods/skills, and links to supporting scientific publications.
+
+**Planned approaches:** TF-IDF + cosine similarity (baseline), pretrained Sentence-BERT embeddings (semantic ranking), and a profile-aware hybrid ranking method. These methods will be compared in a separate development and evaluation phase.
+
+## Dataset v1.0
+
+The local pilot combines real records from [OAG-Bench](https://github.com/THUDM/oag-author-tagging) and [OpenAlex](https://openalex.org/). The normalized data are stored locally at `data/final/dataset_v1/` and are **not included in the Git repository**.
+
+| Component | Records |
+| --- | ---: |
+| Researchers | 84 |
+| Existing researcher-interest annotations | 252 |
+| Automatically matched researcher–publication relationships | 84 |
+| Unique publications | 164 |
+| Proposed research directions | 11 |
+| Machine-screened direction–publication relationships | 71 |
+| Unresolved researcher–publication matches | 16 |
+| Identity/metadata review records | 15 |
+
+The snapshot includes original source references, a data dictionary, a quality report, and a provenance manifest. The agent-reported data-preparation verification passed **40 tests**, including integrity checks and reproducible offline rebuilding.
+
+**Data interpretation:** Researcher–publication matches are automatic rather than independently verified. The 71 direction–publication associations are machine-screened candidates and include direct, background, off-topic, and insufficient-evidence statuses. OAG interests describe documented researcher interests; **they are not ground-truth judgments of future thesis suitability**. Missing academic skills or project details must not be fabricated.
+
+## Repository layout
+
+```text
+ProjectReSys/
+├── src/researchpath/       # Data processing and recommendation components
+├── scripts/                # Data pipeline and command-line entry points
+├── tests/                  # Automated tests
+├── Reports/                # Academic project documents and interim report
+├── data/                   # Local datasets and generated outputs (not committed)
+├── agentGuide/             # Local coding-agent guidance (not committed)
+└── README.md
 ```
 
-## Run the first baseline
+Some newer files may exist in the local working tree before being committed to GitHub. The repository's public branch may therefore lag the local project.
 
-```bash
-python scripts/run_demo.py --model tfidf --profile P01 --top-k 5
-python scripts/evaluate.py --top-k 3
+## Run locally
+
+Use Python 3.12 (the version used for the data-preparation work). From the repository root in **PowerShell**:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+Install dependencies from the project's requirements file **if one is present**; otherwise set up the packages used by the relevant script. For example, the starter baseline uses `numpy`, `pandas`, and `scikit-learn`; semantic ranking additionally uses `sentence-transformers`.
+
+```powershell
 python -m unittest discover -s tests -v
 ```
 
-**WARNING: all profiles and judgments shipped with this starter are synthetic.** The metrics printed by the example are sanity checks for software only.
+The initial repository also includes a synthetic demo (`scripts/run_demo.py`). Its outputs are **software smoke tests, not scientific results from the real dataset**.
 
-## Optional semantic and hybrid versions
+## Current and next phases
 
-```bash
-pip install -r requirements-semantic.txt
-python scripts/run_demo.py --model semantic --profile P01
-python scripts/run_demo.py --model hybrid --profile P01
-python scripts/evaluate.py --include-semantic --top-k 3
-```
+- **Completed:** source inspection, OAG-Bench/OpenAlex integration, normalization, direction-candidate construction, automated evidence screening, data-quality checks, and pilot dataset v1.0 freeze.
+- **Next:** prepare model-ready researcher and direction representations, implement and compare TF-IDF, semantic, and hybrid recommendation pipelines, then investigate evaluation options.
+- **Later:** enrich real researcher profiles and obtain defensible relevance judgments before claiming validated thesis-topic suitability.
 
-The model is downloaded on first use and may require internet access. Hybrid weights in `models.py` are illustrative defaults, not learned parameters or validated results.
+No model training, fine-tuning, or research performance evaluation is claimed as completed in the dataset-preparation phase.
 
-## Optional OpenAlex pilot (not the selected final dataset)
+## Documentation and references
 
-Create a free API key if OpenAlex requires it for your usage; never commit a key to GitHub. In PowerShell:
+- Interim report: `Reports/RecSys_Interim_Report_2026-12-06.pdf` (when added locally)
+- Dataset documentation: `data/final/dataset_v1/README.md`, `DATA_DICTIONARY.md`, `quality_report.json`, `dataset_manifest.json` (local only)
+- [OAG-Bench author tagging](https://github.com/THUDM/oag-author-tagging)
+- [OpenAlex API documentation](https://docs.openalex.org/)
+- [Sentence-BERT](https://arxiv.org/abs/1908.10084)
 
-```powershell
-$env:OPENALEX_API_KEY="YOUR_KEY"
-python scripts/fetch_openalex.py --query "explainable ai network intrusion detection" --max-records 20
-```
-
-OpenAlex works metadata will be saved into `data/collected/openalex_pilot.csv`, excluded from Git by default. The script does **not** generate direction candidates or relevance labels and does not decide that OpenAlex is the final dataset.
-
-References: https://help.openalex.org/api/ ; https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html
-
-## Recommended work order
-
-1. Decide the recommendation **item**: curated research direction (main task) versus potential thesis topic (supporting evidence only).
-2. Audit available data: OpenAlex / RecSOI / Scholar Inbox (paper feedback is a different task).
-3. Create and verify 40–60 real direction records with paper sources, plus 12–20 consent-based or clearly constructed profiles.
-4. Obtain blinded relevance labels (0–3); document annotator instructions and pool construction.
-5. Train/evaluate TF-IDF and semantic ranker on identical candidate pools.
-6. Tune hybrid weights **only on validation profiles**, then evaluate on held-out profiles.
-7. Analyse metric differences, ablations, cold-start limitations and individual examples.
-8. Build a lightweight UI and generate an honest report including dataset and limitations.
-
-## Repo organisation
-
-```
-data/sample/             synthetic example tables only
-src/researchpath/data.py     validation and feature generation
-src/researchpath/models.py   TF-IDF, semantic retrieval, hybrid reranking
-src/researchpath/evaluation.py  top-K metrics with complete-judgment guard
-scripts/run_demo.py       single-profile recommendation
-scripts/evaluate.py       baseline metrics smoke test
-scripts/fetch_openalex.py optional live scholarly metadata pilot
-tests/                   basic correctness checks
-```
-
-## Development note for the course
-
-The project brief requires a baseline comparison, improvements, and evaluation. Reserve final-report claims until real data and judged relevance are available. A working synthetic demo is not an intermediate result in itself. GitHub should include code changes and a reproducible run log. The intermediate report deadline in the course file is 2 December 2026.
+**Scope note:** The project recommends *potential* research directions and thesis topics. It does not establish novelty, feasibility, or supervisor approval for a thesis proposal.

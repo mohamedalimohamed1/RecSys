@@ -1,0 +1,53 @@
+{
+  "source_files_sha256": {
+    "oag_openalex_accepted_joins.csv": "ac214f2b2421c6995dbddb7399a2379a3e83785656cba43f84f6c302fb44eac1",
+    "oag_openalex_match_audit.csv": "d64145b036d2c705b1d052196ace2579d7fc48b367cf45e90a9dae3e482e3878",
+    "openalex_matched_works.csv": "ad54550e03b8590eb5068afd63c2732cb0ae4429ebb678f96594c4f6b7792ce8",
+    "openalex_recent_candidate_works.csv": "de656ed870251d8eb46e7c17717044eb7818554b4ec7b271150d67a0c01108c8",
+    "request_manifest.csv": "4aa4eeef0f63a3d9ac8bc87598ffcdefa90d51edf6acfcefb077afd378df9a27"
+  },
+  "input_row_counts": {
+    "oag_openalex_accepted_joins.csv": 20,
+    "oag_openalex_match_audit.csv": 25,
+    "openalex_matched_works.csv": 20,
+    "openalex_recent_candidate_works.csv": 30,
+    "request_manifest.csv": 28
+  },
+  "match_decisions": {
+    "accepted": 20,
+    "unmatched": 3,
+    "review_ambiguous": 1,
+    "review": 1
+  },
+  "unified_publications": 50,
+  "oag_publication_enriched": 20,
+  "openalex_unlinked_literature_candidates": 30,
+  "oag_distinct_researchers_in_sample": 20,
+  "oag_existing_interest_assignments": 60,
+  "accepted_abstracts": 11,
+  "recent_abstracts": 25,
+  "accepted_without_doi": 4,
+  "accepted_without_year": 1,
+  "accepted_without_venue": 3,
+  "recent_duplicate_normalized_title_groups": [
+    [
+      {
+        "openalex_id": "https://openalex.org/W7131874358",
+        "doi": "https://doi.org/10.4018/ijisp.402900",
+        "title": "Machine Learning and Explainable Artificial Intelligence for Network Intrusion Detection"
+      },
+      {
+        "openalex_id": "https://openalex.org/W7165186814",
+        "doi": "https://doi.org/10.1007/978-3-032-22196-4_39",
+        "title": "Machine Learning and Explainable Artificial Intelligence for Network Intrusion Detection"
+      }
+    ]
+  ],
+  "recent_by_discovery_query": {
+    "explainable artificial intelligence network intrusion detection": 10,
+    "federated learning cybersecurity": 10,
+    "multimodal remote sensing image fusion": 10
+  },
+  "recent_works_marked_retracted": 0,
+  "caveat": "This is a small, selected pilot, not representative population-level coverage. Existing OAG interests are not future thesis suitability labels. All joins are automated and require spot checking."
+}
