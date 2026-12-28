@@ -1,6 +1,21 @@
 # ResearchPath: OpenAlex + OAG-Bench integration pilot
 
-**Status: scripts and tests, not a downloaded merged dataset.** The full OAG-Bench files are on your Windows computer. Run this script there to retrieve genuine OpenAlex metadata and generate a documented pilot join.
+**Status:** The local dataset pilot is prepared; acquisition and processing scripts remain available. The full OAG-Bench files and cached OpenAlex data are local. New API collection requires authorization.
+
+
+## Script index
+
+Run commands from the repository root. Use `--help` on argparse-based scripts to inspect available options.
+
+- **Acquisition and inspection:** `openalex_integration_pilot.py` and `fetch_openalex.py` can make API requests; `inspector.py`, `inspect_relationships.py`, and `audit_oag_quality.py` inspect local OAG data. Obtain approval before downloading.
+- **Normalization:** `build_unified_pilot.py` combines prior exports; `normalize_pilot.py` creates source-faithful tables.
+- **Catalogue construction:** `build_catalogue_pilot.py` and `build_catalogue_expansion.py` prepare unreviewed direction and publication candidates; the latter can optionally collect OpenAlex records.
+- **Evidence processing:** `screen_catalogue_evidence.py`, `build_review_packet.py`, and `acquire_catalogue_evidence.py` screen, prepare human review, or collect additional evidence. Acquisition is opt-in.
+- **Dataset finalization:** `build_final_dataset.py` consolidates the existing source tables into a new output directory; protect the frozen `data/final/dataset_v1/`.
+- **Recommendation demonstrations:** `run_demo.py` runs the synthetic starter example.
+- **Evaluation utilities:** `evaluate.py` uses the synthetic starter judgments; metrics require a fully judged candidate pool. These demo outputs are not research evaluation results.
+
+`test_pilot.py` tests the OpenAlex integration helpers without network access. Existing CSV and JSON files in this directory are prior pilot outputs; they have been retained unchanged.
 
 ## Goals
 

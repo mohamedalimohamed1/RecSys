@@ -33,6 +33,12 @@ The snapshot includes original source references, a data dictionary, a quality r
 
 **Data interpretation:** Researcher–publication matches are automatic rather than independently verified. The 71 direction–publication associations are machine-screened candidates and include direct, background, off-topic, and insufficient-evidence statuses. OAG interests describe documented researcher interests; **they are not ground-truth judgments of future thesis suitability**. Missing academic skills or project details must not be fabricated.
 
+## Components
+
+- `src/researchpath/preparation/` contains normalization, catalogue construction, evidence screening and dataset consolidation. Legacy preparation imports remain available.
+- `src/researchpath/recommendation/models/` separates shared ranking structures, TF-IDF, semantic and hybrid rankers. `researchpath.models` preserves the existing interface.
+- `src/researchpath/evaluation/` contains ranking metrics and the complete-judgment safeguard.
+
 ## Repository layout
 
 ```text
@@ -57,7 +63,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-Install dependencies from the project's requirements file **if one is present**; otherwise set up the packages used by the relevant script. For example, the starter baseline uses `numpy`, `pandas`, and `scikit-learn`; semantic ranking additionally uses `sentence-transformers`.
+Install the base dependencies with `python -m pip install -r requirements.txt`. For optional semantic ranking, install `requirements-semantic.txt`; its model may require a separate download when first used.
 
 ```powershell
 python -m unittest discover -s tests -v
