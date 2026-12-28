@@ -11,3 +11,4 @@ outputs/
 /AGENTS.md
 /.venv/
 .pytest_cache/
+/docs/
