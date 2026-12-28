@@ -1,0 +1,11 @@
+﻿{
+  "fixture_notice": "SYNTHETIC EXAMPLE FOR SOFTWARE TESTS ONLY",
+  "profile": {
+    "profile_id": "example-user",
+    "background": "Computer Engineering",
+    "interests": ["Machine Learning", "Cybersecurity"],
+    "skills": ["Python", "Scikit-learn"],
+    "previous_projects": ["Network Intrusion Detection"],
+    "preferences": []
+  }
+}

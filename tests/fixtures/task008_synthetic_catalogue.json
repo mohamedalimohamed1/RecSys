@@ -1,0 +1,9 @@
+{"directions":[
+ {"direction_id":"b", "title":"robot control", "description":"robot control", "methods":"control", "skills":"", "topics":"robot", "supporting_works":""},
+ {"direction_id":"a", "title":"robot control", "description":"robot control", "methods":"control", "skills":"", "topics":"robot", "supporting_works":""},
+ {"direction_id":"c", "title":"image analysis", "description":"image analysis", "methods":"vision", "skills":"", "topics":"image", "supporting_works":""}
+],"evidence":[
+ {"direction_id":"a", "openalex_id":"synthetic-work-a", "title":"Synthetic paper", "doi":"", "year":"", "machine_evidence_status":"direct_candidate", "identity_review_required":"false", "human_review_status":"unreviewed"},
+ {"direction_id":"a", "openalex_id":"synthetic-work-b", "title":"Synthetic off topic", "doi":"", "year":"", "machine_evidence_status":"off_topic", "identity_review_required":"false", "human_review_status":"unreviewed"},
+ {"direction_id":"a", "openalex_id":"synthetic-work-c", "title":"Synthetic identity issue", "doi":"", "year":"", "machine_evidence_status":"direct_candidate", "identity_review_required":"true", "human_review_status":"unreviewed"}
+]}

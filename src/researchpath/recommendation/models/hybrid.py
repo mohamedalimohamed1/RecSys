@@ -1,6 +1,7 @@
 """Illustrative weighted hybrid ranking."""
 import numpy as np
 import pandas as pd
+from numbers import Real
 from ...data import split_tags
 from .base import Ranked
 from .semantic import SemanticRanker
@@ -13,8 +14,8 @@ class HybridRanker(SemanticRanker):
                  skills_weight: float = 0.25, interests_weight: float = 0.10,
                  model_name: str = "sentence-transformers/all-MiniLM-L6-v2"):
         weights = [semantic_weight, skills_weight, interests_weight]
-        if any(x < 0 for x in weights) or not np.isclose(sum(weights), 1):
-            raise ValueError("Nonnegative hybrid weights must sum to 1")
+        if any(isinstance(x, bool) or not isinstance(x, Real) or not np.isfinite(x) or x < 0 for x in weights) or not np.isclose(sum(weights), 1):
+            raise ValueError("Hybrid weights must be finite nonnegative numbers summing to 1")
         super().__init__(directions, model_name)
         self.weights = weights  # Illustrative defaults; tune on validation labels.
 

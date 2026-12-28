@@ -1,0 +1,7 @@
+[
+ {"profile_id":"constructed-skills-only","skills":["Python"]},
+ {"profile_id":"constructed-background-only","background":"Computer engineering"},
+ {"profile_id":"constructed-interests-skills","interests":["robotics"],"skills":["Python"]},
+ {"profile_id":"constructed-no-exact-overlap","interests":["zyxwvuqplm"],"skills":["qwertyuio"]},
+ {"profile_id":"constructed-semantic-no-skills-match","interests":["robotics"],"skills":["qwertyuio"]}
+]

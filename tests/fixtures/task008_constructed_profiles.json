@@ -1,0 +1,10 @@
+[
+  {"profile_id":"constructed-cybersecurity", "background":"Computer engineering", "interests":["Cybersecurity", "Machine learning"], "skills":["Python", "network security"]},
+  {"profile_id":"constructed-vision", "background":"Computer engineering", "interests":["Computer vision", "remote sensing"], "skills":["Python", "image processing"]},
+  {"profile_id":"constructed-robotics", "background":"Robotics", "interests":["Robotics", "autonomous systems"], "skills":["control systems", "Python"]},
+  {"profile_id":"constructed-interests-only", "interests":["machine learning"]},
+  {"profile_id":"constructed-background-skills", "background":"Computer engineering", "skills":["Python"]},
+  {"profile_id":"constructed-all-fields", "background":"Computer engineering", "interests":["robotics"], "skills":["Python"], "previous_projects":["robot navigation"], "preferences":["autonomous systems"]},
+  {"profile_id":"constructed-empty"},
+  {"profile_id":"constructed-no-overlap", "interests":["zyxwvuqplm"]}
+]

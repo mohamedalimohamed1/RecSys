@@ -1,0 +1,8 @@
+{"directions":[
+ {"direction_id":"a","title":"robot","description":"robot","methods":"control","skills":"python; control systems","topics":"robotics; automation","supporting_works":""},
+ {"direction_id":"b","title":"robot","description":"robot","methods":"control","skills":"python; control systems","topics":"robotics; automation","supporting_works":""},
+ {"direction_id":"c","title":"vision","description":"image","methods":"vision","skills":"imaging","topics":"computer vision","supporting_works":""}
+],"evidence":[
+ {"direction_id":"a","openalex_id":"synthetic-work-a","title":"Synthetic paper","doi":"","year":"","machine_evidence_status":"direct_candidate","identity_review_required":"false","human_review_status":"unreviewed"},
+ {"direction_id":"a","openalex_id":"synthetic-work-b","title":"Synthetic flagged paper","doi":"","year":"","machine_evidence_status":"direct_candidate","identity_review_required":"true","human_review_status":"unreviewed"}
+]}

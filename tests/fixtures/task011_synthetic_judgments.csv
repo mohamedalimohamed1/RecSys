@@ -1,0 +1,4 @@
+profile_id,direction_id,annotator_id,relevance,unable_to_judge,comment,rubric_version
+synthetic-profile,a,synthetic-judge-1,3,false,,task011-v1
+synthetic-profile,b,synthetic-judge-1,2,false,,task011-v1
+synthetic-profile,c,synthetic-judge-1,0,false,,task011-v1

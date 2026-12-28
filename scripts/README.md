@@ -12,6 +12,11 @@ Run commands from the repository root. Use `--help` on argparse-based scripts to
 - **Catalogue construction:** `build_catalogue_pilot.py` and `build_catalogue_expansion.py` prepare unreviewed direction and publication candidates; the latter can optionally collect OpenAlex records.
 - **Evidence processing:** `screen_catalogue_evidence.py`, `build_review_packet.py`, and `acquire_catalogue_evidence.py` screen, prepare human review, or collect additional evidence. Acquisition is opt-in.
 - **Dataset finalization:** `build_final_dataset.py` consolidates the existing source tables into a new output directory; protect the frozen `data/final/dataset_v1/`.
+- **Model-ready views:** `prepare_model_data.py` builds local profile, direction and candidate-evidence tables from frozen dataset v1; it does not fit or evaluate a model.
+- **TF-IDF baseline:** `recommend.py` recommends directions for a selected or explicitly supplied profile; `run_task008_experiments.py` reproduces descriptive local runs without relevance evaluation.
+- **Semantic baseline:** `recommend.py --model semantic` uses the optional Sentence Transformers dependency; `run_task009_experiments.py` runs and compares the pretrained encoder against preserved Task 008 output. Similarity is not a relevance judgment.
+- **Hybrid baseline:** `recommend.py --model hybrid` exposes the existing fixed-weight components and missingness statuses; `run_task010_experiments.py` runs the three-model descriptive comparison.
+- **Independent evaluation:** `prepare_evaluation_packet.py` creates blinded blank annotation packets; `run_task011_evaluation.py` reports behavior and evaluates quality only for completely judged profiles with explicit provenance and human-judgment attestation. See `docs/task011_evaluation_protocol.md`.
 - **Recommendation demonstrations:** `run_demo.py` runs the synthetic starter example.
 - **Evaluation utilities:** `evaluate.py` uses the synthetic starter judgments; metrics require a fully judged candidate pool. These demo outputs are not research evaluation results.
 
@@ -115,3 +120,7 @@ data/collected/openalex_pilot/raw_openalex_responses/
 ```
 
 You can version the scripts, quality reports, and a small documented metadata sample if license conditions allow it.
+
+### Task 015 OAG interest rankings
+
+Run `python scripts/run_task015_oag_models.py` with the local Task 009 semantic dependencies on `PYTHONPATH`. The pinned model revision must already be cached. Use an unused output directory. The runner performs inference only; the separate Task 014 positive-reference file is not read. See `docs/task015_oag_models_usage.md` for full-ranking format and validation.
