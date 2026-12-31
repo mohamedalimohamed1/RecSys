@@ -1,0 +1,45 @@
+{
+  "row_counts": {
+    "researchers.csv": 84,
+    "research_interests.csv": 252,
+    "researcher_publications.csv": 84,
+    "publications.csv": 164,
+    "research_directions.csv": 11,
+    "direction_publications.csv": 71,
+    "pending_match_review.csv": 16,
+    "publication_identity_review.csv": 15
+  },
+  "input_publications": {
+    "normalized": 114,
+    "catalogue": 71,
+    "shared": 21
+  },
+  "machine_direction_status_counts": {
+    "background_candidate": 28,
+    "direct_candidate": 29,
+    "insufficient_evidence": 10,
+    "off_topic": 4
+  },
+  "publication_identity_review_flags": 5,
+  "missing_year": 1,
+  "missing_doi": 17,
+  "missing_abstract": 37,
+  "checks": {
+    "input_hashes_verified": true,
+    "primary_keys_unique": true,
+    "all_relationship_foreign_keys_valid": true,
+    "shared_publication_core_fields_agree": true,
+    "identity_flags_preserved": true,
+    "only_automatic_author_links": true,
+    "machine_review_status_unreviewed": true,
+    "original_source_fields_preserved": true
+  },
+  "limitations": [
+    "The 84 researcher-publication links are automatically accepted and not human verified.",
+    "The 71 direction-publication links include off-topic and insufficient candidates; all are machine-screened and unreviewed.",
+    "Researcher interests are OAG annotations, not student-direction or thesis-suitability judgments.",
+    "Same-title records remain unresolved, separate, and may not be independent.",
+    "Task 005 partial acquisition is excluded at user direction.",
+    "Dataset v1 is a local snapshot, not a scientifically validated or publicly licensed release."
+  ]
+}

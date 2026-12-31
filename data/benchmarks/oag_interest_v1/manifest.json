@@ -1,0 +1,45 @@
+{
+  "annotations": "observed positive only; unmentioned candidates unjudged",
+  "candidate_count": 789,
+  "frozen_manifest_sha256": "e3b5a819d1ea0412b7f04965902e79d2310a20553471018906a496a65a3c2570",
+  "mask_policy": "fixed full vocabulary; NFKC whitespace; case-insensitive longest literal phrase with Unicode word boundaries; label independent",
+  "output_sha256": {
+    "candidate_interests.csv": "f87ca261675904ddf7855c1c7e00ad3caac98bf82f2f16875e2846644d2d9023",
+    "excluded_records.csv": "07a55a634dae96cd1ec987d8471c7a0ae8db55ed3f98afd2a06d11b81b1fe780",
+    "label_frequencies.csv": "62daded35d51d36e8676ade0a237fed8dede67053cb17ebe13bc5514d69e4943",
+    "masked_term_counts.csv": "5aad1c1e8021273d3529ac8b28fc5c8902d050cc5189bc29c6117ad2bb99913c",
+    "profile_metadata.csv": "3949ddfc2eaddc3509d63b6513b5308a5ce134537e986f051fee7aadde5a5dca",
+    "profiles_masked.csv": "ff872a717de6394611b6fc24fd716c8abaeed028cffb985082554464d14b8294",
+    "profiles_original_titles.csv": "31c89b5353106b959da0eac4ced4d718fd4bb7a25e332e9e97336401f2df8077",
+    "publication_overlap_report.csv": "aace93e1d98eba19cd2cc9a5623df3d9927dd0aed7c6023bda957cffeeb7b209",
+    "publication_titles.csv": "6e27dd17662c32cb97ec5cc6fc32fa278b9d3f166795987e1eb94ad7f9924516",
+    "source_label_positives.csv": "8533e7333b0c4f8ace83fe2120211ddc055517fce0450bc64925240db6af2e3b",
+    "split_assignments.csv": "6ddc9ae709c30eb2593530425196c53aee5128b2c0122d0fe52bd214dd421782"
+  },
+  "pilot_policy": "exclude_entirely",
+  "pilot_researchers_sha256": "03fb1ce402b3cfbe96936529be9da9053932b61303094a585458ec9f46dfe10a",
+  "positive_count": 17727,
+  "python_version": "3.12.3",
+  "quarantined_count": 7,
+  "schema_version": "oag_interest_v1",
+  "seed": 14014,
+  "source_dir": "data/collected/raw_data",
+  "source_key_count": 6000,
+  "source_sha256": {
+    "labels.txt": "b823e02dbd44983917fb3dcbd807ce250b88d8adcbaa7cf01447c87d21d74cdb",
+    "p_author_paper_final.json": "66571054e6d5ed1cbf93a8496e75ae7f29400829eb47fe17238eab0cde37c4ec",
+    "t_author_interest.json": "ec9d363f36ee0fad23255d6ef844203785a834b9369497283961cafe39008930",
+    "t_author_paper.json": "7f2b3afba6ed6f53dea48c19f21e9a8447464dae3b0987fb7c48e082301232fc",
+    "training.txt": "ff77a5bd2e6af32d8361b21143e354b7c1c5de10e7eaed8f26404584e9d22a5b"
+  },
+  "split_counts": {
+    "heldout": 883,
+    "train": 4141,
+    "validation": 885
+  },
+  "split_policy": "sha256(seed + NUL + source key), sorted; floor 70%, floor 15%, remainder",
+  "task013_manifest_sha256": "a4eda7838cc31611c9d10629d3cdd36e6df9233e52f0ec0e597be8b51753aa0e",
+  "test_side_unlabeled_key_count": 5367,
+  "title_overlap_policy": "validation removes train; heldout removes original train and validation; NFKC casefold punctuation-insensitive",
+  "title_selection_policy": "NFKC whitespace; sort by casefold title, title, position; deduplicate; first 30 and 10000 characters, complete titles"
+}

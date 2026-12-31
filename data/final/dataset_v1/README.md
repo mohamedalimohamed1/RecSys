@@ -1,0 +1,11 @@
+# Dataset v1 — local data-preparation snapshot
+
+This offline snapshot consolidates normalized OAG-Bench/OpenAlex and Task 003–004 candidate screening. It contains genuine source records, not a complete population or a human-reviewed direction catalogue. Task 005 partial collection is intentionally excluded. The source CSVs and cached OpenAlex responses remain authoritative; see `dataset_manifest.json` for hashes and paths.
+
+The researcher IDs are source-scoped name hashes, not disambiguated identities. Each researcher has only one sampled automatically matched publication here; the 84 author links need independent bibliographic verification. The 252 research-interest edges are existing OAG scholar annotations and are not thesis-suitability ratings. The 16 unresolved author/work matches are in `pending_match_review.csv`, never accepted links.
+
+The 71 direction–publication rows are unverified candidate links, including machine-classified background, off-topic and insufficient-evidence rows. They are not relevance ground truth, confirmed citations, direction approval or student suitability judgments. The lexical screening rules can make errors. The identity-review queue retains missing metadata and suspected same-title clusters; such works are not proven independent or automatically merged. Missing DOI, year and abstract remain blank. No real participant skills, profiles, suitability ratings or verified thesis topics are supplied.
+
+`publications.csv` merges only exact OpenAlex IDs. The JSON source columns retain complete original normalized and/or catalogue rows, including role, source path, source row, retrieval time and identifiers. OpenAlex source metadata is unverified. The 50 additional Task 003 works link to cached raw responses; those raw responses are not copied into this snapshot. Do not redistribute raw or derived OAG records until dataset terms have been checked; source-code license alone is insufficient.
+
+Rebuild offline into a new, unused directory with `python scripts/build_final_dataset.py --output-dir data/final/dataset_v1_rebuilt`. The CSVs, dictionary, README and quality report are deterministic given unchanged inputs; the manifest timestamp varies. This snapshot has not been used to train or evaluate a recommendation model.

@@ -1,0 +1,4 @@
+profile_id,background,interests,skills,previous_projects,preferences
+P01,Computer engineering MSc,cybersecurity;explainable ai,python;machine learning;networking,Network intrusion detection classification research,applied research
+P02,Computer engineering MSc,remote sensing;computer vision,python;deep learning;remote sensing,Satellite image land cover analysis,earth observation
+P03,Computer engineering MSc,recommendation systems;knowledge graphs,python;nlp;graph learning,Text embedding search and topic clustering,explainable recommendations

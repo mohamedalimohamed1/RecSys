@@ -1,108 +1,94 @@
-# ResearchPath — Personalised Research Direction Recommender
+# ResearchPath
 
-**Academic project:** Personalised Research Direction and Thesis Topic Recommendation Using Semantic Embeddings and Hybrid Filtering
+**Personalised Research Direction and Thesis Topic Recommendation Using Semantic Embeddings and Hybrid Filtering**
 
-ResearchPath is a research-oriented recommendation system intended to help graduate students and early-stage researchers explore relevant **research directions** and **potential thesis topics**. The proposed system matches a researcher's documented background and interests with a literature-backed catalogue, then ranks and explains the suggestions.
+ResearchPath is a research prototype for helping graduate students and early-stage researchers explore possible research directions. It compares profile information—such as background, interests, skills, previous projects and preferences—with a catalogue of proposed directions. The system returns ranked suggestions, matching explanations and candidate scholarly publications for further review. It does not establish thesis novelty, feasibility, supervisor approval or individual suitability.
 
-> **Project status (6 December 2026):** Pilot dataset preparation completed. Recommendation-model experiments and thesis-suitability evaluation have **not** yet been conducted.
+## Methods and capabilities
 
-## Project overview
+- **TF-IDF:** candidate-fitted unigram and bigram features with cosine similarity provide an interpretable lexical baseline.
+- **Sentence-BERT:** a pretrained `sentence-transformers/all-MiniLM-L6-v2` encoder compares normalized text embeddings. The project did not fine-tune this encoder.
+- **Hybrid filtering:** fixed provisional weights combine clipped semantic similarity (0.65), exact skill-tag overlap (0.25) and exact interest-tag overlap (0.10). Missing components contribute zero without implying that the user lacks a skill.
 
-**Planned input:** academic background, technical skills, research interests, previous projects or publications, and optional preferences.
+The command-line pipeline provides Top-K rankings, scores, component or term-based explanations, and machine-screened publication candidates. Direction–publication associations and automatic researcher–publication matches are unverified; they are not human relevance judgments. The implementation is a research prototype, not a deployed production service.
 
-**Planned output:** a ranked list of research directions and potential thesis-topic suggestions, with matching explanations, relevant methods/skills, and links to supporting scientific publications.
+## Data and evaluation
 
-**Planned approaches:** TF-IDF + cosine similarity (baseline), pretrained Sentence-BERT embeddings (semantic ranking), and a profile-aware hybrid ranking method. These methods will be compared in a separate development and evaluation phase.
+The local ResearchPath application snapshot integrates OAG-Bench and OpenAlex records: **84 researcher name-key profiles, 164 publication records and 11 proposed research directions**. Name keys are not verified unique people. The public repository includes dataset manifests, aggregate metadata and synthetic demonstration records; it excludes researcher-linked research records and raw datasets because redistribution and privacy terms require further review. See the [dataset overview](data/final/dataset_v1/README.md) and [data dictionary](data/final/dataset_v1/DATA_DICTIONARY.md).
 
-## Dataset v1.0
+For quantitative evaluation, a **separate internal OAG research-interest benchmark** uses publication-title histories to rank 789 recorded interest labels for 5,909 usable name-key profiles. Its held-out set contains 883 profiles and 2,649 recorded positive annotations. The primary vocabulary-masked results are:
 
-The local pilot combines real records from [OAG-Bench](https://github.com/THUDM/oag-author-tagging) and [OpenAlex](https://openalex.org/). The normalized data are stored locally at `data/final/dataset_v1/` and are **not included in the Git repository**.
+| Model | Observed-interest Recovery@5 |
+|---|---:|
+| TF-IDF | 0.1076 |
+| Sentence-BERT | 0.1854 |
+| Hybrid | 0.1854 |
 
-| Component | Records |
-| --- | ---: |
-| Researchers | 84 |
-| Existing researcher-interest annotations | 252 |
-| Automatically matched researcher–publication relationships | 84 |
-| Unique publications | 164 |
-| Proposed research directions | 11 |
-| Machine-screened direction–publication relationships | 71 |
-| Unresolved researcher–publication matches | 16 |
-| Identity/metadata review records | 15 |
+Recovery measures the fraction of recorded positive interest annotations found among the Top-5 labels. Unannotated labels remain unjudged. Hybrid and Sentence-BERT had identical Top-5 results in this benchmark because independent skill and interest inputs were unavailable; this does not establish that hybrid features cannot help with richer profiles.
 
-The snapshot includes original source references, a data dictionary, a quality report, and a provenance manifest. The agent-reported data-preparation verification passed **40 tests**, including integrity checks and reproducible offline rebuilding.
+Additional exploratory comparisons examined a training-only popularity baseline, fuller publication histories and mean-pooled title embeddings. The follow-up reused a previously examined held-out cohort, so its results are not independent confirmation. Neither benchmark measures independently judged research-direction or thesis-topic suitability.
 
-**Data interpretation:** Researcher–publication matches are automatic rather than independently verified. The 71 direction–publication associations are machine-screened candidates and include direct, background, off-topic, and insufficient-evidence statuses. OAG interests describe documented researcher interests; **they are not ground-truth judgments of future thesis suitability**. Missing academic skills or project details must not be fabricated.
+## Repository structure
 
-## Components
+| Path | Purpose |
+|---|---|
+| [src/researchpath/preparation](src/researchpath/preparation/) | Normalization, catalogue preparation, evidence screening and dataset consolidation |
+| [src/researchpath/recommendation](src/researchpath/recommendation/) | Profile representations, models, ranking pipelines and evidence selection |
+| [src/researchpath/benchmarks](src/researchpath/benchmarks/) | OAG benchmark construction, adapters and exploratory title representations |
+| [src/researchpath/evaluation](src/researchpath/evaluation/) | Ranking evaluation, human-judgment safeguards and partial-label metrics |
+| [scripts](scripts/) | Command-line preparation, demonstrations, experiments and validation |
+| [tests](tests/) | Automated unit and integration tests, including synthetic fixtures |
+| [data/sample](data/sample/) | Synthetic demonstration profiles, directions and judgments |
 
-- `src/researchpath/preparation/` contains normalization, catalogue construction, evidence screening and dataset consolidation. Legacy preparation imports remain available.
-- `src/researchpath/recommendation/models/` separates shared ranking structures, TF-IDF, semantic and hybrid rankers. `researchpath.models` preserves the existing interface.
-- `src/researchpath/evaluation/` contains ranking metrics and the complete-judgment safeguard.
+## Installation
 
-## Repository layout
-
-```text
-ProjectReSys/
-├── src/researchpath/       # Data processing and recommendation components
-├── scripts/                # Data pipeline and command-line entry points
-├── tests/                  # Automated tests
-├── Reports/                # Academic project documents and interim report
-├── data/                   # Local datasets and generated outputs (not committed)
-├── agentGuide/             # Local coding-agent guidance (not committed)
-└── README.md
-```
-
-Some newer files may exist in the local working tree before being committed to GitHub. The repository's public branch may therefore lag the local project.
-
-## Run locally
-
-Use Python 3.12 (the version used for the data-preparation work). From the repository root in **PowerShell**:
+Python 3.12 was used for the recorded experiments. From the repository root:
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-Install the base dependencies with `python -m pip install -r requirements.txt`. For optional semantic ranking, install `requirements-semantic.txt`; its model may require a separate download when first used.
+The base dependencies include NumPy, pandas, scikit-learn and requests. For the optional semantic and hybrid models, install the additional dependencies:
+
+```powershell
+python -m pip install -r requirements-semantic.txt
+```
+
+Semantic inference also requires the pretrained model to be available locally or downloaded from its provider. The recorded benchmark used a pinned model revision; its configuration and offline workflow are described in the [model integration policy](docs/task015_integration_policy.md) and [usage instructions](docs/task015_oag_models_usage.md).
+
+## Run the synthetic demonstration
+
+The included sample data are constructed for software demonstrations; their profiles, directions, supporting-reference placeholders and relevance judgments are **not scientific findings**.
+
+```powershell
+python scripts/run_demo.py --model tfidf --profile P01 --top-k 5
+python scripts/evaluate.py --top-k 3
+```
+
+The first command prints a lexical ranking. The second exercises the metric pipeline using synthetic judgments only. With the optional semantic dependencies and pretrained model available, `run_demo.py --model semantic` or `--model hybrid` exercises the other rankers. These commands do not reproduce the research benchmark.
+
+For the source-aware application, `python scripts/prepare_model_data.py` builds model-ready views from the locally retained frozen dataset, and `python scripts/recommend.py --model tfidf --profile-id <PROFILE_ID>` ranks its directions. These commands require the corresponding local data, which are not included in the public checkout; user-supplied profile files may contain private information.
+
+## Reproducibility and tests
+
+The benchmark preparation, model-ranking, numerical-evaluation and exploratory-improvement scripts are under [scripts](scripts/). Their scientific protocols are documented in the [benchmark policy](docs/task014_benchmark_policy.md), [model policy](docs/task015_integration_policy.md), [evaluation policy](docs/task016_evaluation_policy.md) and [follow-up protocol](docs/task017_experimental_protocol.md). The public checkout does not contain the original source records, title histories, full rankings or historical experiment outputs. Reproducing those results requires authorized access to the same locally retained inputs, the pinned model, and matching configuration; the published synthetic data are insufficient.
+
+Run the local test suite and pilot helper checks with:
 
 ```powershell
 python -m unittest discover -s tests -v
+python scripts/test_pilot.py
 ```
 
-The initial repository also includes a synthetic demo (`scripts/run_demo.py`). Its outputs are **software smoke tests, not scientific results from the real dataset**.
+Some integration tests and historical validation utilities require the excluded local datasets and outputs; a public checkout alone cannot run every data-dependent check. The research-data manifests record hashes of the original local artifacts. Git line-ending conversion can change file bytes and invalidate those historical hashes on a different checkout configuration, even if text appears unchanged; preserve original artifacts when verifying provenance.
 
-## Model-ready views
+## Deliverables
 
-Build source-aware local views with `python scripts/prepare_model_data.py`. The command reads the frozen `data/final/dataset_v1/` and writes a new `data/model_ready/dataset_v1_task007/` directory; use `--output-dir` for another unused location. Optional `--user-profiles-json` accepts explicitly self-reported profiles; keep those inputs and outputs private.
+- [Final academic report](<Reports/RecSys_Final_Report(Mohamed Ali).pdf>)
+- [Final presentation](Reports/ResearchPath_RecSys_Final_Presentation.pptx)
 
-`researchpath.recommendation.dataset_adapter.load_model_views()` loads the resulting profile and direction DataFrames without treating literal strings such as `NA` as missing. OAG interest annotations remain distinct from suitability judgments; do not use them as features when predicting those same labels. Missing OAG skills, background, projects and preferences remain blank. The existing hybrid ranker computes zero skill overlap for empty skills; that score is not an observation that the researcher lacks a skill. Direction-publication links remain unreviewed candidates in a separate table; `supporting_works` lists only machine-screened direct candidates without identity flags, explicitly marked unverified. Use `--dry-run` to validate without writing. No model is fitted or evaluated by this preparation command.
+## Limitations
 
-For the Task 008 lexical baseline, run `python scripts/recommend.py --profile-id <ID> --top-k 5` or provide a self-reported JSON object with `--profile-json <PATH>`. The command uses the local Task 007 views and can write JSON or CSV with `--output`; profile data may be private. Use `python scripts/run_task008_experiments.py --output-dir <unused-directory>` to reproduce the descriptive batch. Scores reflect lexical overlap, not suitability or independently judged relevance; zero-match rankings are explicitly marked. Publication candidates are machine-screened and unverified.
-
-For semantic retrieval, install the optional dependencies from `requirements-semantic.txt` and run `python scripts/recommend.py --model semantic --profile-id <ID> --top-k 5`. The existing pretrained `sentence-transformers/all-MiniLM-L6-v2` encoder is used; the first run may need the model in the local Hugging Face cache. On this workstation, an isolated dependency installation is available in `.venv/task009_deps`; in PowerShell use `$env:PYTHONPATH = (Resolve-Path .venv/task009_deps).Path` before running the command. `python scripts/run_task009_experiments.py --output-dir <unused-directory>` reproduces the descriptive comparison. Semantic similarity does not establish relevance, model reasoning or thesis suitability. Inputs exceeding the encoder's maximum sequence length are truncated by the model.
-
-The profile-aware hybrid uses the same optional encoder: `python scripts/recommend.py --model hybrid --profile-id <ID> --top-k 5`. It reports the provisional fixed-weight semantic, exact skill-tag and exact interest-tag contributions. Missing profile attributes retain the existing numeric zero but are explicitly marked unavailable; no weights are redistributed. Those zeros do not prove a person lacks a skill. `python scripts/run_task010_experiments.py --output-dir <unused-directory>` runs descriptive comparisons; there are no independently judged relevance labels for accuracy evaluation.
-
-Task 011 adds a blinded annotation packet and a guarded quality-evaluation workflow; see [the evaluation protocol](docs/task011_evaluation_protocol.md) for private input schemas and commands. **Recommendation-quality evaluation is pending independent relevance judgments.** Existing model agreement and synthetic test metrics do not measure recommendation accuracy.
-
-## Current and next phases
-
-- **Completed:** source inspection, OAG-Bench/OpenAlex integration, normalization, direction-candidate construction, automated evidence screening, data-quality checks, and pilot dataset v1.0 freeze.
-- **Next:** prepare model-ready researcher and direction representations, implement and compare TF-IDF, semantic, and hybrid recommendation pipelines, then investigate evaluation options.
-- **Later:** enrich real researcher profiles and obtain defensible relevance judgments before claiming validated thesis-topic suitability.
-
-No model training, fine-tuning, or research performance evaluation is claimed as completed in the dataset-preparation phase.
-
-## Documentation and references
-
-- Interim report: `Reports/RecSys_Interim_Report_2026-12-06.pdf` (when added locally)
-- Dataset documentation: `data/final/dataset_v1/README.md`, `DATA_DICTIONARY.md`, `quality_report.json`, `dataset_manifest.json` (local only)
-- [OAG-Bench author tagging](https://github.com/THUDM/oag-author-tagging)
-- [OpenAlex API documentation](https://docs.openalex.org/)
-- [Sentence-BERT](https://arxiv.org/abs/1908.10084)
-
-**Scope note:** The project recommends *potential* research directions and thesis topics. It does not establish novelty, feasibility, or supervisor approval for a thesis proposal.
-
-### OAG interest benchmark integration (Task 015)
-
-Task 015 is a separate research-interest retrieval track using source publication titles and the fixed OAG interest vocabulary; it does not assess thesis suitability. See [integration policy](docs/task015_integration_policy.md) and [usage](docs/task015_oag_models_usage.md). Observed-positive annotations remain separate from inference and unmentioned interests are unjudged.
+The benchmark contains partially observed positive annotations, not a fully judged candidate pool. Name-key identity uniqueness, exact source-release provenance and pretrained-model exposure are not fully verified. Researcher profiles often lack skills, projects and preferences; publication evidence is machine-screened and unreviewed. No independent human researcher–direction relevance judgments establish thesis-topic suitability or real graduate-student outcomes. Further evaluation requires authorized profiles, independent judgments and a review of source rights.
